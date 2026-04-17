@@ -1,0 +1,86 @@
+/* Kevin's Auto Repair — Custom Styles
+   Archetype: Dossier + Immersive hero + Monolith manifesto band + Editorial glass nav
+   Primary: #dc3626 rust / navy #0a1929 / ivory warm neutrals
+*/
+
+/* Base */
+html { scroll-behavior: smooth; }
+body { font-family: 'Source Sans 3', system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.font-heading { font-family: 'Montserrat', system-ui, sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* Signature dotted grid pattern — used in hero + manifesto */
+.pattern-grid {
+  background-image: radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0;
+}
+
+/* Smooth card transitions */
+.service-card {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Hero decorative: subtle animated glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.15; transform: translate(0, 0) scale(1); }
+  50%      { opacity: 0.25; transform: translate(-15px, 10px) scale(1.05); }
+}
+
+/* Focus ring for accessibility */
+*:focus-visible {
+  outline: 2px solid #dc3626;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Disable focus-visible on buttons with their own ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* Iframe map: darken styling already applied inline — remove default border */
+iframe { border: 0; }
+
+/* Scrollbar polish (webkit) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f3f5; }
+::-webkit-scrollbar-thumb { background: #adb5bd; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #dc3626; }
+
+/* Mobile tweaks */
+@media (max-width: 640px) {
+  /* Tighter hero padding on mobile so headline fits */
+  section.bg-navy-950 h1 { letter-spacing: -0.02em; }
+
+  /* Ensure mobile sticky CTA doesn't overlap footer */
+  footer { padding-bottom: 88px; }
+}
+
+/* Print: hide nav and CTAs */
+@media print {
+  nav, .sticky, .fixed, footer { display: none !important; }
+  body { color: #000; background: #fff; }
+}
+
+/* Prefers-reduced-motion — respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* AOS override: slightly faster than default */
+[data-aos] { transition-duration: 700ms; }
+
+/* Subtle text selection color */
+::selection { background: #dc3626; color: #fff; }
+::-moz-selection { background: #dc3626; color: #fff; }

@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!--
+    Archetype: The Dossier
+    Crossbleeds:
+      - Dark full-bleed hero with text overlay (from Immersive) — trust_dependency=2, photo_strength=1 (mask weak photos with atmosphere)
+      - Glass-blur sticky nav (from Editorial) — formality=1, modern polish over Dossier's default utility nav
+      - Accordion numbered services (from Monolith) — service_count=2 (17 items), authoritative service list
+      - Dark manifesto band with typography-only (wild inspiration) — signature moment for brand voice "We don't do make believe here"
+    Wild Inspiration: Basecamp/Iain M. Banks-style principle page — a single confident statement carried by typography alone, no decoration. Used once mid-page as a signature interruption.
+    Variable Scorecard: photo=1 content=1 services=2 story=1 energy=2 formal=1 demo=1 price=1 trust=2 ambiance=0 portfolio=0 browse=1
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kevin's Auto Repair — Honest Auto Repair in Mountain View Since 1997</title>
+  <meta name="description" content="Kevin's Auto Repair in Mountain View, CA. 29+ years of honest, no-upsell auto repair. 506+ five-star reviews. Master mechanic Kevin Smittle. Foreign & domestic. Call (650) 965-7112.">
+  <meta property="og:title" content="Kevin's Auto Repair — We Don't Do Make Believe Here.">
+  <meta property="og:description" content="Honest auto repair in Mountain View since 1997. 506+ five-star reviews. Master mechanic, 40+ years experience. Foreign & domestic. Call (650) 965-7112.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc3626'/><text x='50' y='68' text-anchor='middle' font-family='Montserrat,sans-serif' font-size='60' font-weight='900' fill='white'>K</text></svg>">
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Kevin's Auto Repair",
+    "description": "Honest, locally-owned auto repair shop serving Mountain View since 1997. Foreign and domestic vehicles. Master mechanic Kevin Smittle, 40+ years experience. 506+ five-star reviews.",
+    "telephone": "(650) 965-7112",
+    "url": "https://kevinsautorepairinc.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1968 Leghorn St",
+      "addressLocality": "Mountain View",
+      "addressRegion": "CA",
+      "postalCode": "94043",
+      "addressCountry": "US"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 37.4104, "longitude": -122.0892 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:30", "closes": "16:00" }
+    ],
+    "priceRange": "$$",
+    "foundingDate": "1997",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "506"
+    },
+    "areaServed": { "@type": "City", "name": "Mountain View" }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 50:'#f0f4f8', 100:'#d9e2ec', 200:'#bcccdc', 300:'#9fb3c8', 400:'#829ab1', 500:'#627d98', 600:'#486581', 700:'#334e68', 800:'#243b53', 900:'#102a43', 950:'#0a1929' },
+            rust: { 50:'#fef3f2', 100:'#fee4e2', 200:'#fececa', 300:'#fcaba4', 400:'#f87b6f', 500:'#ef5342', 600:'#dc3626', 700:'#b92a1c', 800:'#99261c', 900:'#7f261e' },
+            steel: { 50:'#f8f9fa', 100:'#f1f3f5', 200:'#e9ecef', 300:'#dee2e6', 400:'#ced4da', 500:'#adb5bd', 600:'#868e96', 700:'#495057', 800:'#343a40', 900:'#212529' },
+            ivory: { 50:'#fdfcfa', 100:'#f9f6f0', 200:'#f1ebdf' }
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'system-ui', 'sans-serif'],
+            body: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-white text-steel-900 antialiased font-body" x-data="{ mobileMenu: false }">
+
+  <!-- UTILITY BAR (Dossier native — trust_dependency=2) -->
+  <div class="hidden md:block bg-navy-950 text-navy-300 text-xs font-medium tracking-wide">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-9">
+      <div class="flex items-center gap-6">
+        <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-rust-500"></i>1968 Leghorn St, Mountain View, CA</span>
+        <span class="flex items-center gap-2"><i data-lucide="clock" class="w-3.5 h-3.5 text-rust-500"></i>Mon–Fri 7:30 AM – 4:00 PM</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span x-data="{ open: false }" x-init="(() => { const d=new Date(); const day=d.getDay(); const h=d.getHours()+d.getMinutes()/60; open = day>=1 && day<=5 && h>=7.5 && h<16 })()"><span x-show="open">Open Now</span><span x-show="!open">Closed Now</span></span></span>
+        <a href="tel:6509657112" class="flex items-center gap-1.5 text-white hover:text-rust-400 transition font-semibold"><i data-lucide="phone" class="w-3.5 h-3.5"></i>(650) 965-7112</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION (Editorial glass-blur crossbleed) -->
+  <nav class="sticky top-0 z-50 transition-all duration-300"
+       x-data="{ scrolled: false }"
+       @scroll.window="scrolled = window.scrollY > 30"
+       :class="scrolled ? 'bg-white/90 backdrop-blur-md shadow-sm border-b border-steel-100' : 'bg-white border-b border-steel-100'">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 bg-gradient-to-br from-rust-600 to-rust-700 rounded-xl flex items-center justify-center shadow-md shadow-rust-600/20 group-hover:shadow-rust-600/40 transition-shadow">
+            <i data-lucide="wrench" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <span class="font-heading font-black text-lg text-navy-950 block leading-none tracking-tight">KEVIN'S</span>
+            <span class="font-mono text-[10px] font-medium tracking-[0.22em] text-steel-500 uppercase">Auto Repair · Est. 1997</span>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#about" class="text-sm font-semibold text-steel-700 hover:text-rust-600 transition tracking-wide">About</a>
+          <a href="#manifesto" class="text-sm font-semibold text-steel-700 hover:text-rust-600 transition tracking-wide">Our Promise</a>
+          <a href="#services" class="text-sm font-semibold text-steel-700 hover:text-rust-600 transition tracking-wide">Services</a>
+          <a href="#reviews" class="text-sm font-semibold text-steel-700 hover:text-rust-600 transition tracking-wide">Reviews</a>
+          <a href="#visit" class="text-sm font-semibold text-steel-700 hover:text-rust-600 transition tracking-wide">Visit</a>
+          <a href="tel:6509657112" class="inline-flex items-center gap-2 bg-rust-600 hover:bg-rust-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-md shadow-rust-600/20 hover:shadow-rust-600/40 hover:-translate-y-0.5 transition-all">
+            <i data-lucide="phone" class="w-4 h-4"></i>(650) 965-7112
+          </a>
+        </div>
+
+        <button @click="mobileMenu = !mobileMenu" class="lg:hidden p-2 text-navy-950" aria-label="Menu">
+          <i x-show="!mobileMenu" data-lucide="menu" class="w-6 h-6"></i>
+          <i x-show="mobileMenu" data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <div x-show="mobileMenu" x-transition class="lg:hidden bg-white border-t border-steel-100 shadow-lg">
+      <div class="px-4 py-6 space-y-2">
+        <a href="#about" @click="mobileMenu = false" class="block py-3 text-steel-700 font-semibold border-b border-steel-100">About</a>
+        <a href="#manifesto" @click="mobileMenu = false" class="block py-3 text-steel-700 font-semibold border-b border-steel-100">Our Promise</a>
+        <a href="#services" @click="mobileMenu = false" class="block py-3 text-steel-700 font-semibold border-b border-steel-100">Services</a>
+        <a href="#reviews" @click="mobileMenu = false" class="block py-3 text-steel-700 font-semibold border-b border-steel-100">Reviews</a>
+        <a href="#visit" @click="mobileMenu = false" class="block py-3 text-steel-700 font-semibold border-b border-steel-100">Visit</a>
+        <a href="tel:6509657112" class="block mt-4 bg-rust-600 text-white text-center py-4 rounded-xl font-bold">Call (650) 965-7112</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO (Immersive crossbleed — dark full-bleed with text overlay, glass card) -->
+  <section class="relative bg-navy-950 overflow-hidden">
+    <!-- atmospheric gradients -->
+    <div class="absolute inset-0">
+      <div class="absolute inset-0 opacity-[0.07] pattern-grid"></div>
+      <div class="absolute -top-32 -right-32 w-[600px] h-[600px] bg-rust-600/20 rounded-full blur-[120px]"></div>
+      <div class="absolute -bottom-40 -left-40 w-[500px] h-[500px] bg-navy-700/40 rounded-full blur-[100px]"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-950/0 via-navy-950/0 to-navy-950"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 lg:pt-28 lg:pb-32">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Headline column -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 bg-rust-600/10 border border-rust-600/30 rounded-full px-4 py-1.5 mb-8" data-aos="fade-right">
+            <span class="w-1.5 h-1.5 rounded-full bg-rust-500"></span>
+            <span class="font-mono text-[11px] font-bold tracking-[0.22em] text-rust-300 uppercase">Est. 1997 · Mountain View</span>
+          </div>
+
+          <h1 class="font-heading text-white font-black leading-[0.95] tracking-tight mb-6 text-[clamp(2.5rem,6.5vw,5.5rem)]" data-aos="fade-up">
+            We don't do<br>
+            <span class="relative inline-block">
+              <span class="relative z-10">make believe</span>
+              <span class="absolute left-0 right-0 bottom-2 h-3 bg-rust-600/80 -z-0"></span>
+            </span><br>
+            here.
+          </h1>
+
+          <p class="text-navy-200 text-lg md:text-xl leading-relaxed max-w-xl mb-10" data-aos="fade-up" data-aos-delay="100">
+            Honest auto repair in Mountain View since 1997. 506+ five-star reviews. Master mechanic Kevin Smittle, 40+ years under the hood. Foreign and domestic. No upsells, no fiction.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-12" data-aos="fade-up" data-aos-delay="200">
+            <a href="tel:6509657112" class="group inline-flex items-center justify-center gap-3 bg-rust-600 hover:bg-rust-700 text-white px-8 py-4 rounded-xl text-base font-bold shadow-lg shadow-rust-600/30 hover:shadow-rust-600/50 hover:-translate-y-0.5 transition-all">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+              Call (650) 965-7112
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition"></i>
+            </a>
+            <a href="#reviews" class="inline-flex items-center justify-center gap-2 border border-navy-600 hover:border-navy-400 text-white px-8 py-4 rounded-xl text-base font-semibold transition-all">
+              See 506 Reviews
+            </a>
+          </div>
+
+          <!-- Inline trust marks -->
+          <div class="flex flex-wrap gap-x-8 gap-y-3 text-navy-300 text-sm font-medium" data-aos="fade-up" data-aos-delay="300">
+            <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-rust-400"></i>Free Estimates</span>
+            <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-rust-400"></i>All Makes &amp; Models</span>
+            <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-rust-400"></i>Foreign &amp; Domestic</span>
+          </div>
+        </div>
+
+        <!-- Glass info card (frosted glass from Showcase crossbleed, trust dashboard vibe) -->
+        <div class="lg:col-span-5" data-aos="fade-left" data-aos-delay="200">
+          <div class="relative bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl">
+            <!-- Corner tag -->
+            <div class="absolute -top-3 left-8 bg-rust-600 text-white text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1 rounded">Top Rated 2026</div>
+
+            <div class="flex items-center gap-3 mb-6 pb-6 border-b border-white/10">
+              <div class="flex gap-0.5">
+                <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+              </div>
+              <div>
+                <p class="text-white font-bold text-lg leading-none">4.8 <span class="text-navy-400 font-normal text-base">· 506+ reviews</span></p>
+                <p class="text-navy-400 text-xs mt-1">Yelp · Google · Checkbook 93% Superior</p>
+              </div>
+            </div>
+
+            <dl class="space-y-4 text-sm">
+              <div class="flex items-start gap-3">
+                <i data-lucide="map-pin" class="w-4 h-4 text-rust-400 mt-0.5 flex-shrink-0"></i>
+                <div>
+                  <dt class="text-navy-400 text-xs font-mono tracking-widest uppercase mb-0.5">Address</dt>
+                  <dd class="text-white font-medium">1968 Leghorn St<br>Mountain View, CA 94043</dd>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <i data-lucide="clock" class="w-4 h-4 text-rust-400 mt-0.5 flex-shrink-0"></i>
+                <div>
+                  <dt class="text-navy-400 text-xs font-mono tracking-widest uppercase mb-0.5">Hours</dt>
+                  <dd class="text-white font-medium">Mon–Fri · 7:30 AM – 4:00 PM<br><span class="text-navy-400">Sat–Sun · Closed</span></dd>
+                </div>
+              </div>
+            </dl>
+
+            <figure class="mt-6 pt-6 border-t border-white/10">
+              <blockquote class="text-navy-200 text-sm italic leading-relaxed">"They really bring <span class="font-bold text-white not-italic tracking-widest">'TRUST'</span> back in the auto repair business."</blockquote>
+              <figcaption class="text-rust-400 text-xs font-semibold mt-2 tracking-wider">— Sanjay P., Yelp</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-navy-500 text-xs font-mono tracking-widest uppercase">
+      <span>Scroll</span>
+      <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div class="bg-gradient-to-r from-rust-700 via-rust-600 to-rust-700">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-white text-sm font-semibold">
+      <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4"></i>29 Years in Mountain View</span>
+      <span class="hidden sm:block w-1 h-1 rounded-full bg-white/50"></span>
+      <span class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4"></i>506+ Five-Star Reviews</span>
+      <span class="hidden sm:block w-1 h-1 rounded-full bg-white/50"></span>
+      <span class="flex items-center gap-2"><i data-lucide="wrench" class="w-4 h-4"></i>Master Mechanic On-Site</span>
+    </div>
+  </div>
+
+  <!-- TRUST BADGE DASHBOARD (Dossier native) -->
+  <section class="py-16 lg:py-20 bg-ivory-50 border-b border-steel-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-10">
+        <div class="text-center lg:text-left" data-aos="zoom-in" data-aos-delay="0">
+          <p class="font-heading text-5xl md:text-6xl font-black text-navy-950 leading-none tracking-tighter">29<span class="text-rust-600">+</span></p>
+          <p class="font-mono text-[11px] font-bold tracking-[0.2em] text-steel-500 uppercase mt-3">Years in Mountain View</p>
+        </div>
+        <div class="text-center lg:text-left" data-aos="zoom-in" data-aos-delay="100">
+          <p class="font-heading text-5xl md:text-6xl font-black text-navy-950 leading-none tracking-tighter">506<span class="text-rust-600">+</span></p>
+          <p class="font-mono text-[11px] font-bold tracking-[0.2em] text-steel-500 uppercase mt-3">Five-Star Reviews</p>
+        </div>
+        <div class="text-center lg:text-left" data-aos="zoom-in" data-aos-delay="200">
+          <p class="font-heading text-5xl md:text-6xl font-black text-navy-950 leading-none tracking-tighter">4.8<span class="text-rust-600">★</span></p>
+          <p class="font-mono text-[11px] font-bold tracking-[0.2em] text-steel-500 uppercase mt-3">Average Rating</p>
+        </div>
+        <div class="text-center lg:text-left" data-aos="zoom-in" data-aos-delay="300">
+          <p class="font-heading text-5xl md:text-6xl font-black text-navy-950 leading-none tracking-tighter">40<span class="text-rust-600">+</span></p>
+          <p class="font-mono text-[11px] font-bold tracking-[0.2em] text-steel-500 uppercase mt-3">Yrs Master Mechanic</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT — Kevin -->
+  <section id="about" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+        <div class="lg:col-span-7" data-aos="fade-right">
+          <p class="font-mono text-xs font-bold tracking-[0.25em] text-rust-600 uppercase mb-6 flex items-center gap-3">
+            <span class="w-8 h-px bg-rust-600"></span>Meet Kevin
+          </p>
+          <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl font-black text-navy-950 leading-[1.02] tracking-tight mb-8">
+            40 years under the hood.<br><span class="text-steel-500">Half of them serving</span><br>Mountain View.
+          </h2>
+          <div class="space-y-5 text-steel-700 text-lg leading-relaxed max-w-2xl">
+            <p>
+              Kevin Smittle opened Kevin's Auto Repair on Leghorn Street in 1997. A master mechanic with over four decades of experience on both foreign and domestic vehicles, Kevin built the shop around one simple idea: tell customers the truth, charge them fairly, and fix the car right the first time.
+            </p>
+            <p>
+              Twenty-nine years and more than five hundred five-star reviews later, that approach is still the whole business model. No flat-rate padding. No scare tactics. If your brakes just need cleaning, we clean them. If the rattle is a loose exhaust shield, we tighten it. Sometimes we don't charge at all.
+            </p>
+            <p class="text-navy-950 font-semibold">
+              Locals call it rare. Kevin calls it normal.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: featured pullquote card + credential tags -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6" data-aos="fade-left">
+          <figure class="bg-navy-950 text-white rounded-2xl p-8 lg:p-10 relative overflow-hidden shadow-2xl">
+            <div class="absolute top-0 right-0 w-40 h-40 bg-rust-600/10 rounded-full blur-3xl"></div>
+            <i data-lucide="quote" class="w-8 h-8 text-rust-500 mb-4"></i>
+            <blockquote class="font-heading text-xl md:text-2xl font-bold leading-snug mb-5 relative">
+              "Kevin is just one among those people who are hard to find these days."
+            </blockquote>
+            <figcaption class="font-mono text-xs tracking-[0.2em] uppercase text-rust-400">— Ashish S., Yelp Review</figcaption>
+          </figure>
+
+          <!-- Credentials tag cloud -->
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 bg-steel-100 border border-steel-200 text-steel-700 px-3 py-1.5 rounded-md text-xs font-semibold"><i data-lucide="check" class="w-3 h-3 text-rust-600"></i>Foreign &amp; Domestic</span>
+            <span class="inline-flex items-center gap-1.5 bg-steel-100 border border-steel-200 text-steel-700 px-3 py-1.5 rounded-md text-xs font-semibold"><i data-lucide="check" class="w-3 h-3 text-rust-600"></i>Master Mechanic</span>
+            <span class="inline-flex items-center gap-1.5 bg-steel-100 border border-steel-200 text-steel-700 px-3 py-1.5 rounded-md text-xs font-semibold"><i data-lucide="check" class="w-3 h-3 text-rust-600"></i>MV Chamber Member</span>
+            <span class="inline-flex items-center gap-1.5 bg-steel-100 border border-steel-200 text-steel-700 px-3 py-1.5 rounded-md text-xs font-semibold"><i data-lucide="check" class="w-3 h-3 text-rust-600"></i>Free Written Estimates</span>
+            <span class="inline-flex items-center gap-1.5 bg-steel-100 border border-steel-200 text-steel-700 px-3 py-1.5 rounded-md text-xs font-semibold"><i data-lucide="check" class="w-3 h-3 text-rust-600"></i>Warranty on Repairs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO (WILD INSPIRATION — typography-only confident statement) -->
+  <section id="manifesto" class="relative bg-navy-950 text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.06] pattern-grid"></div>
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-rust-600/10 rounded-full blur-[120px]"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-28 lg:py-40">
+      <p class="font-mono text-xs font-bold tracking-[0.3em] text-rust-400 uppercase mb-10 flex items-center gap-3" data-aos="fade-up">
+        <span class="w-8 h-px bg-rust-500"></span>Our Promise
+      </p>
+
+      <h2 class="font-heading text-5xl md:text-7xl lg:text-[6rem] font-black leading-[0.95] tracking-tight mb-16" data-aos="fade-up" data-aos-delay="100">
+        "We don't do<br>make believe<br><span class="text-rust-500">here."</span>
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-10 lg:gap-20 max-w-4xl">
+        <div data-aos="fade-up" data-aos-delay="200">
+          <p class="font-heading font-bold text-xl text-white mb-3">What it means.</p>
+          <p class="text-navy-200 leading-relaxed">
+            Four simple commitments, held for 29 years:
+          </p>
+          <ul class="mt-5 space-y-3 text-navy-200">
+            <li class="flex gap-3"><i data-lucide="minus" class="w-4 h-4 text-rust-500 mt-2 flex-shrink-0"></i>We diagnose the real problem — not the most expensive one.</li>
+            <li class="flex gap-3"><i data-lucide="minus" class="w-4 h-4 text-rust-500 mt-2 flex-shrink-0"></i>If it doesn't need replacing, we don't replace it.</li>
+            <li class="flex gap-3"><i data-lucide="minus" class="w-4 h-4 text-rust-500 mt-2 flex-shrink-0"></i>Estimates are free, written, and match the final bill.</li>
+            <li class="flex gap-3"><i data-lucide="minus" class="w-4 h-4 text-rust-500 mt-2 flex-shrink-0"></i>Minor fixes? Sometimes we don't charge at all.</li>
+          </ul>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300">
+          <p class="font-heading font-bold text-xl text-white mb-3">Why it matters.</p>
+          <p class="text-navy-200 leading-relaxed mb-6">
+            Most shops have a quota. They're graded on parts sold, not problems solved. That math puts the shop on one side of the counter and you on the other.
+          </p>
+          <p class="text-white font-medium leading-relaxed">
+            Kevin's flipped the counter in 1997. We've never flipped it back.
+          </p>
+        </div>
+      </div>
+
+      <!-- Proof row — verbatim snippets -->
+      <div class="mt-20 pt-10 border-t border-white/10 grid md:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="400">
+        <figure>
+          <blockquote class="text-navy-100 italic leading-relaxed">"To my surprise they replaced it. With no charge for parts and labor."</blockquote>
+          <figcaption class="font-mono text-xs tracking-wider uppercase text-rust-400 mt-2">— John R.</figcaption>
+        </figure>
+        <figure>
+          <blockquote class="text-navy-100 italic leading-relaxed">"…figured out that the rear brakes just needed cleaning and charged me $64."</blockquote>
+          <figcaption class="font-mono text-xs tracking-wider uppercase text-rust-400 mt-2">— Polly P.</figcaption>
+        </figure>
+        <figure>
+          <blockquote class="text-navy-100 italic leading-relaxed">"Fixed a mysterious rattle — a loose exhaust shield — for absolutely free."</blockquote>
+          <figcaption class="font-mono text-xs tracking-wider uppercase text-rust-400 mt-2">— Curtis M.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES — Dossier dense-grid with category breakdown -->
+  <section id="services" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-16" data-aos="fade-up">
+        <p class="font-mono text-xs font-bold tracking-[0.25em] text-rust-600 uppercase mb-6 flex items-center gap-3">
+          <span class="w-8 h-px bg-rust-600"></span>What We Fix
+        </p>
+        <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl font-black text-navy-950 leading-[1.02] tracking-tight mb-6">
+          17 services.<br>One standard.
+        </h2>
+        <p class="text-steel-600 text-lg leading-relaxed">
+          From routine oil changes to full transmission rebuilds. Foreign and domestic. If it drives on four wheels, we probably fix it — and we'll tell you straight whether it needs fixing.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Brakes & Safety -->
+        <div class="service-card group bg-ivory-50 border border-steel-200 rounded-2xl p-8 hover:border-rust-600 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-aos="fade-up" data-aos-delay="0">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 bg-rust-600/10 rounded-xl flex items-center justify-center group-hover:bg-rust-600 transition-colors">
+              <i data-lucide="disc" class="w-6 h-6 text-rust-600 group-hover:text-white transition-colors"></i>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-steel-400">01</span>
+          </div>
+          <h3 class="font-heading text-xl font-black text-navy-950 mb-3">Brakes &amp; Safety</h3>
+          <ul class="space-y-1.5 text-steel-600 text-sm">
+            <li>&middot; Brakes &amp; Rotors</li>
+            <li>&middot; Anti-Lock Brakes (ABS)</li>
+            <li>&middot; Steering &amp; Suspension</li>
+          </ul>
+        </div>
+
+        <!-- Engine & Drivetrain -->
+        <div class="service-card group bg-ivory-50 border border-steel-200 rounded-2xl p-8 hover:border-rust-600 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 bg-rust-600/10 rounded-xl flex items-center justify-center group-hover:bg-rust-600 transition-colors">
+              <i data-lucide="cog" class="w-6 h-6 text-rust-600 group-hover:text-white transition-colors"></i>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-steel-400">02</span>
+          </div>
+          <h3 class="font-heading text-xl font-black text-navy-950 mb-3">Engine &amp; Drivetrain</h3>
+          <ul class="space-y-1.5 text-steel-600 text-sm">
+            <li>&middot; Transmission Services</li>
+            <li>&middot; Clutch Repair</li>
+            <li>&middot; Belts &amp; Hoses</li>
+            <li>&middot; Fuel System</li>
+          </ul>
+        </div>
+
+        <!-- Climate & Comfort -->
+        <div class="service-card group bg-ivory-50 border border-steel-200 rounded-2xl p-8 hover:border-rust-600 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 bg-rust-600/10 rounded-xl flex items-center justify-center group-hover:bg-rust-600 transition-colors">
+              <i data-lucide="thermometer-snowflake" class="w-6 h-6 text-rust-600 group-hover:text-white transition-colors"></i>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-steel-400">03</span>
+          </div>
+          <h3 class="font-heading text-xl font-black text-navy-950 mb-3">Climate &amp; Comfort</h3>
+          <ul class="space-y-1.5 text-steel-600 text-sm">
+            <li>&middot; Air Conditioning</li>
+            <li>&middot; Heating &amp; Cooling Systems</li>
+            <li>&middot; Cabin Air Filters</li>
+          </ul>
+        </div>
+
+        <!-- Electrical & Diagnostics -->
+        <div class="service-card group bg-ivory-50 border border-steel-200 rounded-2xl p-8 hover:border-rust-600 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-aos="fade-up" data-aos-delay="0">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 bg-rust-600/10 rounded-xl flex items-center justify-center group-hover:bg-rust-600 transition-colors">
+              <i data-lucide="zap" class="w-6 h-6 text-rust-600 group-hover:text-white transition-colors"></i>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-steel-400">04</span>
+          </div>
+          <h3 class="font-heading text-xl font-black text-navy-950 mb-3">Electrical &amp; Diagnostics</h3>
+          <ul class="space-y-1.5 text-steel-600 text-sm">
+            <li>&middot; Diagnostics</li>
+            <li>&middot; Alternators &amp; Starters</li>
+            <li>&middot; Batteries</li>
+          </ul>
+        </div>
+
+        <!-- Exhaust & Cooling -->
+        <div class="service-card group bg-ivory-50 border border-steel-200 rounded-2xl p-8 hover:border-rust-600 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 bg-rust-600/10 rounded-xl flex items-center justify-center group-hover:bg-rust-600 transition-colors">
+              <i data-lucide="wind" class="w-6 h-6 text-rust-600 group-hover:text-white transition-colors"></i>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-steel-400">05</span>
+          </div>
+          <h3 class="font-heading text-xl font-black text-navy-950 mb-3">Exhaust &amp; Cooling</h3>
+          <ul class="space-y-1.5 text-steel-600 text-sm">
+            <li>&middot; Exhaust System &amp; Mufflers</li>
+            <li>&middot; Water Pumps &amp; Radiators</li>
+          </ul>
+        </div>
+
+        <!-- Routine Maintenance -->
+        <div class="service-card group bg-ivory-50 border border-steel-200 rounded-2xl p-8 hover:border-rust-600 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 bg-rust-600/10 rounded-xl flex items-center justify-center group-hover:bg-rust-600 transition-colors">
+              <i data-lucide="droplet" class="w-6 h-6 text-rust-600 group-hover:text-white transition-colors"></i>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-steel-400">06</span>
+          </div>
+          <h3 class="font-heading text-xl font-black text-navy-950 mb-3">Routine Maintenance</h3>
+          <ul class="space-y-1.5 text-steel-600 text-sm">
+            <li>&middot; Oil Changes &amp; Lube</li>
+            <li>&middot; General Auto Repair</li>
+            <li>&middot; 30k / 60k / 90k Service</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom CTA strip -->
+      <div class="mt-12 bg-navy-950 rounded-2xl p-8 lg:p-10 flex flex-col md:flex-row items-center justify-between gap-6 text-white" data-aos="fade-up">
+        <div>
+          <p class="font-heading text-2xl font-bold mb-1">Not sure what's wrong?</p>
+          <p class="text-navy-300">Free written estimate. No obligation. No fiction.</p>
+        </div>
+        <a href="tel:6509657112" class="inline-flex items-center gap-3 bg-rust-600 hover:bg-rust-700 text-white px-7 py-4 rounded-xl font-bold shadow-lg shadow-rust-600/30 hover:-translate-y-0.5 transition-all whitespace-nowrap">
+          <i data-lucide="phone" class="w-5 h-5"></i>Call for Estimate
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS — Dossier grid with real verbatim quotes -->
+  <section id="reviews" class="py-24 lg:py-32 bg-ivory-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+        <div data-aos="fade-up">
+          <p class="font-mono text-xs font-bold tracking-[0.25em] text-rust-600 uppercase mb-6 flex items-center gap-3">
+            <span class="w-8 h-px bg-rust-600"></span>Trusted by Hundreds
+          </p>
+          <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl font-black text-navy-950 leading-[1.02] tracking-tight">
+            506 reviews.<br>Four point eight stars.<br><span class="text-steel-500">Count them.</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-4 bg-white border border-steel-200 rounded-xl px-6 py-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="flex gap-0.5">
+            <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+          </div>
+          <div class="border-l border-steel-200 pl-4">
+            <p class="font-heading text-lg font-black text-navy-950 leading-none">Yelp · Google · Checkbook</p>
+            <p class="text-xs text-steel-500 mt-1">93% "Superior" on Checkbook</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured big review + grid -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Featured -->
+        <figure class="lg:col-span-5 bg-navy-950 text-white rounded-2xl p-10 lg:p-12 relative overflow-hidden shadow-xl" data-aos="fade-up">
+          <div class="absolute -top-10 -right-10 w-48 h-48 bg-rust-600/15 rounded-full blur-3xl"></div>
+          <div class="flex gap-0.5 mb-6 relative">
+            <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-rust-500 text-rust-500"></i>
+          </div>
+          <blockquote class="font-heading text-2xl md:text-3xl font-bold leading-snug mb-6 relative">
+            "Fair prices + honest mechanics = an unbeatable combination."
+          </blockquote>
+          <figcaption class="flex items-center gap-3 relative">
+            <div class="w-10 h-10 rounded-full bg-rust-600/20 border border-rust-600/30 flex items-center justify-center text-white font-bold text-sm">P</div>
+            <div>
+              <p class="font-semibold text-white">Polly P.</p>
+              <p class="font-mono text-[11px] tracking-wider uppercase text-navy-400">Yelp · Verified</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        <!-- Grid of 6 smaller reviews -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+
+          <figure class="bg-white border border-steel-200 rounded-2xl p-7 hover:border-rust-600 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="50">
+            <div class="flex gap-0.5 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i>
+            </div>
+            <blockquote class="text-steel-700 leading-relaxed mb-5 text-[15px]">"They really bring <span class="font-bold">'TRUST'</span> back in the auto repair business."</blockquote>
+            <figcaption class="flex items-center gap-2 text-sm">
+              <div class="w-8 h-8 rounded-full bg-steel-100 text-steel-700 flex items-center justify-center font-bold text-xs">S</div>
+              <div><p class="font-semibold text-navy-950">Sanjay P.</p><p class="text-[11px] text-steel-400 font-mono tracking-wide uppercase">Yelp</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-steel-200 rounded-2xl p-7 hover:border-rust-600 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="100">
+            <div class="flex gap-0.5 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i>
+            </div>
+            <blockquote class="text-steel-700 leading-relaxed mb-5 text-[15px]">"They are honest, have fair pricing, and give straightforward explanations."</blockquote>
+            <figcaption class="flex items-center gap-2 text-sm">
+              <div class="w-8 h-8 rounded-full bg-steel-100 text-steel-700 flex items-center justify-center font-bold text-xs">C</div>
+              <div><p class="font-semibold text-navy-950">Carrie S.</p><p class="text-[11px] text-steel-400 font-mono tracking-wide uppercase">Yelp</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-steel-200 rounded-2xl p-7 hover:border-rust-600 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="150">
+            <div class="flex gap-0.5 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i>
+            </div>
+            <blockquote class="text-steel-700 leading-relaxed mb-5 text-[15px]">"These will be my goto guys from now on :)"</blockquote>
+            <figcaption class="flex items-center gap-2 text-sm">
+              <div class="w-8 h-8 rounded-full bg-steel-100 text-steel-700 flex items-center justify-center font-bold text-xs">C</div>
+              <div><p class="font-semibold text-navy-950">Christine M.</p><p class="text-[11px] text-steel-400 font-mono tracking-wide uppercase">Yelp</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-steel-200 rounded-2xl p-7 hover:border-rust-600 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="200">
+            <div class="flex gap-0.5 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i>
+            </div>
+            <blockquote class="text-steel-700 leading-relaxed mb-5 text-[15px]">"They were super efficient and helpful and found the true source of the problem."</blockquote>
+            <figcaption class="flex items-center gap-2 text-sm">
+              <div class="w-8 h-8 rounded-full bg-steel-100 text-steel-700 flex items-center justify-center font-bold text-xs">S</div>
+              <div><p class="font-semibold text-navy-950">Sarah S.</p><p class="text-[11px] text-steel-400 font-mono tracking-wide uppercase">Yelp</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-steel-200 rounded-2xl p-7 hover:border-rust-600 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="250">
+            <div class="flex gap-0.5 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i>
+            </div>
+            <blockquote class="text-steel-700 leading-relaxed mb-5 text-[15px]">"They fixed that problem, changed my oil, and my car now runs great."</blockquote>
+            <figcaption class="flex items-center gap-2 text-sm">
+              <div class="w-8 h-8 rounded-full bg-steel-100 text-steel-700 flex items-center justify-center font-bold text-xs">E</div>
+              <div><p class="font-semibold text-navy-950">Emily</p><p class="text-[11px] text-steel-400 font-mono tracking-wide uppercase">Yelp</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-steel-200 rounded-2xl p-7 hover:border-rust-600 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="300">
+            <div class="flex gap-0.5 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i><i data-lucide="star" class="w-4 h-4 fill-rust-500 text-rust-500"></i>
+            </div>
+            <blockquote class="text-steel-700 leading-relaxed mb-5 text-[15px]">"His comment when asked... <span class="font-bold">'We don't do make believe here'</span>(!)"</blockquote>
+            <figcaption class="flex items-center gap-2 text-sm">
+              <div class="w-8 h-8 rounded-full bg-steel-100 text-steel-700 flex items-center justify-center font-bold text-xs">T</div>
+              <div><p class="font-semibold text-navy-950">Thomas R.</p><p class="text-[11px] text-steel-400 font-mono tracking-wide uppercase">Yelp</p></div>
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+
+      <div class="mt-12 text-center" data-aos="fade-up">
+        <a href="https://www.yelp.com/biz/kevins-auto-repair-mountain-view" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-rust-600 font-semibold hover:gap-3 transition-all">
+          Read all 506 reviews on Yelp <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT (Hours & Location — Dossier split) -->
+  <section id="visit" class="py-24 lg:py-32 bg-navy-950 text-white relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-rust-600/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-navy-700/40 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5" data-aos="fade-right">
+          <p class="font-mono text-xs font-bold tracking-[0.25em] text-rust-400 uppercase mb-6 flex items-center gap-3">
+            <span class="w-8 h-px bg-rust-500"></span>Visit The Shop
+          </p>
+          <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.02] tracking-tight mb-10">
+            Drive in.<br>Drive out.<br><span class="text-rust-500">Zero drama.</span>
+          </h2>
+
+          <!-- Address -->
+          <a href="https://www.google.com/maps/search/?api=1&query=1968+Leghorn+St+Mountain+View+CA+94043" target="_blank" rel="noopener" class="group flex items-start gap-4 p-5 bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-rust-600/50 rounded-xl transition-all mb-3">
+            <div class="w-11 h-11 bg-rust-600/15 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5 text-rust-400"></i>
+            </div>
+            <div>
+              <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-navy-400 mb-1">Address</p>
+              <p class="font-semibold text-white text-lg leading-tight">1968 Leghorn St</p>
+              <p class="text-navy-300 text-sm">Mountain View, CA 94043</p>
+              <p class="text-rust-400 text-xs font-mono tracking-wide uppercase mt-2 flex items-center gap-1 group-hover:gap-2 transition-all">Get directions <i data-lucide="arrow-up-right" class="w-3 h-3"></i></p>
+            </div>
+          </a>
+
+          <!-- Phone -->
+          <a href="tel:6509657112" class="group flex items-start gap-4 p-5 bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-rust-600/50 rounded-xl transition-all mb-3">
+            <div class="w-11 h-11 bg-rust-600/15 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i data-lucide="phone" class="w-5 h-5 text-rust-400"></i>
+            </div>
+            <div>
+              <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-navy-400 mb-1">Call Us</p>
+              <p class="font-semibold text-white text-lg leading-tight">(650) 965-7112</p>
+              <p class="text-navy-300 text-sm">Answered during shop hours</p>
+            </div>
+          </a>
+
+          <!-- Hours panel -->
+          <div class="mt-6 bg-white/[0.03] border border-white/10 rounded-xl p-6">
+            <div class="flex items-center gap-2 mb-5">
+              <i data-lucide="clock" class="w-4 h-4 text-rust-400"></i>
+              <h3 class="font-mono text-[10px] tracking-[0.22em] uppercase text-navy-400">Shop Hours</h3>
+            </div>
+            <dl class="space-y-2.5">
+              <div class="flex justify-between py-1.5 border-b border-white/5">
+                <dt class="text-navy-300 font-medium">Monday</dt><dd class="text-white font-semibold font-mono text-sm">7:30 AM – 4:00 PM</dd>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-white/5">
+                <dt class="text-navy-300 font-medium">Tuesday</dt><dd class="text-white font-semibold font-mono text-sm">7:30 AM – 4:00 PM</dd>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-white/5">
+                <dt class="text-navy-300 font-medium">Wednesday</dt><dd class="text-white font-semibold font-mono text-sm">7:30 AM – 4:00 PM</dd>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-white/5">
+                <dt class="text-navy-300 font-medium">Thursday</dt><dd class="text-white font-semibold font-mono text-sm">7:30 AM – 4:00 PM</dd>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-white/5">
+                <dt class="text-navy-300 font-medium">Friday</dt><dd class="text-white font-semibold font-mono text-sm">7:30 AM – 4:00 PM</dd>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-white/5">
+                <dt class="text-navy-500 font-medium">Saturday</dt><dd class="text-navy-500 font-mono text-sm">Closed</dd>
+              </div>
+              <div class="flex justify-between py-1.5">
+                <dt class="text-navy-500 font-medium">Sunday</dt><dd class="text-navy-500 font-mono text-sm">Closed</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="lg:col-span-7" data-aos="fade-left">
+          <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-[560px]">
+            <iframe
+              src="https://www.google.com/maps?q=1968+Leghorn+St,+Mountain+View,+CA+94043&output=embed"
+              width="100%" height="100%" style="border:0; filter: invert(0.9) hue-rotate(180deg) saturate(0.6);" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="Kevin's Auto Repair location">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-5 gap-12 items-start">
+        <div class="lg:col-span-2" data-aos="fade-right">
+          <p class="font-mono text-xs font-bold tracking-[0.25em] text-rust-600 uppercase mb-6 flex items-center gap-3">
+            <span class="w-8 h-px bg-rust-600"></span>Request An Estimate
+          </p>
+          <h2 class="font-heading text-4xl md:text-5xl font-black text-navy-950 leading-[1.02] tracking-tight mb-6">
+            Tell us what's up.<br><span class="text-steel-500">We'll call you back.</span>
+          </h2>
+          <p class="text-steel-600 text-lg leading-relaxed mb-8">
+            Not sure what the problem is? Describe the symptoms — the rattle, the warning light, the smell — and we'll call back with an honest diagnosis and a free written estimate.
+          </p>
+          <div class="bg-ivory-50 border border-steel-200 rounded-xl p-5">
+            <p class="font-heading font-bold text-navy-950 mb-1">In a hurry?</p>
+            <a href="tel:6509657112" class="text-rust-600 font-semibold hover:underline flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4"></i>Call (650) 965-7112 directly
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3" data-aos="fade-left">
+          <form action="https://formsubmit.co/[KEVINS_EMAIL_PLACEHOLDER]" method="POST" class="bg-ivory-50 border border-steel-200 rounded-2xl p-8 lg:p-10 space-y-6">
+            <input type="hidden" name="_subject" value="New Estimate Request from Website">
+            <input type="hidden" name="_captcha" value="true">
+            <input type="hidden" name="_template" value="table">
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-mono tracking-widest uppercase font-bold text-navy-950 mb-2">Your Name</label>
+                <input type="text" name="name" required class="w-full px-4 py-3 rounded-lg border border-steel-300 focus:border-rust-600 focus:ring-2 focus:ring-rust-600/15 outline-none transition bg-white" placeholder="Jane Driver">
+              </div>
+              <div>
+                <label class="block text-xs font-mono tracking-widest uppercase font-bold text-navy-950 mb-2">Phone</label>
+                <input type="tel" name="phone" required class="w-full px-4 py-3 rounded-lg border border-steel-300 focus:border-rust-600 focus:ring-2 focus:ring-rust-600/15 outline-none transition bg-white" placeholder="(650) 555-1234">
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-mono tracking-widest uppercase font-bold text-navy-950 mb-2">Email</label>
+                <input type="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-steel-300 focus:border-rust-600 focus:ring-2 focus:ring-rust-600/15 outline-none transition bg-white" placeholder="you@email.com">
+              </div>
+              <div>
+                <label class="block text-xs font-mono tracking-widest uppercase font-bold text-navy-950 mb-2">Vehicle</label>
+                <input type="text" name="vehicle" class="w-full px-4 py-3 rounded-lg border border-steel-300 focus:border-rust-600 focus:ring-2 focus:ring-rust-600/15 outline-none transition bg-white" placeholder="2018 Subaru Outback">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-mono tracking-widest uppercase font-bold text-navy-950 mb-2">What's Going On?</label>
+              <textarea name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-steel-300 focus:border-rust-600 focus:ring-2 focus:ring-rust-600/15 outline-none transition bg-white resize-none" placeholder="Rattle from underneath when I hit bumps, check engine light came on yesterday…"></textarea>
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-3 bg-rust-600 hover:bg-rust-700 text-white py-4 rounded-xl font-bold text-base shadow-lg shadow-rust-600/30 hover:shadow-rust-600/50 hover:-translate-y-0.5 transition-all">
+              <i data-lucide="send" class="w-4 h-4"></i>Request Free Estimate
+            </button>
+            <p class="text-xs text-steel-500 text-center">Submissions are free. No spam. We'll respond within one business day.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 text-white pt-20 pb-10 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 pb-12 border-b border-navy-800">
+        <!-- Brand -->
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-11 h-11 bg-gradient-to-br from-rust-600 to-rust-700 rounded-xl flex items-center justify-center shadow-md">
+              <i data-lucide="wrench" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <span class="font-heading font-black text-lg block leading-none tracking-tight">KEVIN'S AUTO REPAIR</span>
+              <span class="font-mono text-[10px] font-medium tracking-[0.22em] text-navy-400 uppercase">Est. 1997 · Mountain View</span>
+            </div>
+          </div>
+          <p class="text-navy-300 leading-relaxed mb-6 max-w-md">
+            Honest auto repair in Mountain View since 1997. Master mechanic. Foreign and domestic. 506+ five-star reviews and one simple rule: no make believe.
+          </p>
+          <p class="font-heading text-xl font-bold text-white leading-snug max-w-md">
+            "We don't do make believe here." <span class="text-rust-500">—</span> <span class="text-rust-400 font-normal text-sm font-mono tracking-wider uppercase">Kevin</span>
+          </p>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="font-mono text-[10px] font-bold tracking-[0.22em] text-navy-400 uppercase mb-4">Navigate</h4>
+          <ul class="space-y-3 text-navy-200">
+            <li><a href="#about" class="hover:text-rust-400 transition">About Kevin</a></li>
+            <li><a href="#manifesto" class="hover:text-rust-400 transition">Our Promise</a></li>
+            <li><a href="#services" class="hover:text-rust-400 transition">Services</a></li>
+            <li><a href="#reviews" class="hover:text-rust-400 transition">Reviews</a></li>
+            <li><a href="#visit" class="hover:text-rust-400 transition">Visit</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="font-mono text-[10px] font-bold tracking-[0.22em] text-navy-400 uppercase mb-4">Contact</h4>
+          <ul class="space-y-3 text-navy-200">
+            <li><a href="tel:6509657112" class="hover:text-rust-400 transition flex items-start gap-2"><i data-lucide="phone" class="w-4 h-4 mt-1 text-rust-400 flex-shrink-0"></i>(650) 965-7112</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=1968+Leghorn+St+Mountain+View+CA" target="_blank" rel="noopener" class="hover:text-rust-400 transition flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-1 text-rust-400 flex-shrink-0"></i>1968 Leghorn St<br>Mountain View, CA 94043</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h4 class="font-mono text-[10px] font-bold tracking-[0.22em] text-navy-400 uppercase mb-4">Hours</h4>
+          <dl class="space-y-2 text-navy-200 text-sm">
+            <div class="flex justify-between"><dt>Mon–Fri</dt><dd class="font-mono">7:30 AM – 4:00 PM</dd></div>
+            <div class="flex justify-between text-navy-500"><dt>Sat–Sun</dt><dd class="font-mono">Closed</dd></div>
+          </dl>
+          <div class="mt-6 flex gap-2">
+            <a href="https://www.yelp.com/biz/kevins-auto-repair-mountain-view" target="_blank" rel="noopener" aria-label="Yelp" class="w-10 h-10 bg-navy-800 hover:bg-rust-600 rounded-lg flex items-center justify-center transition">
+              <span class="font-bold text-xs">YELP</span>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=1968+Leghorn+St+Mountain+View+CA" target="_blank" rel="noopener" aria-label="Google" class="w-10 h-10 bg-navy-800 hover:bg-rust-600 rounded-lg flex items-center justify-center transition">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-navy-500 text-xs">
+        <p>&copy; 2026 Kevin's Auto Repair. All rights reserved.</p>
+        <p class="font-mono tracking-wider uppercase">Honest since 1997 · 1968 Leghorn St</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky CTA bar (Editorial crossbleed — trust + easy contact) -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-steel-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-3 flex gap-2">
+    <a href="tel:6509657112" class="flex-1 inline-flex items-center justify-center gap-2 bg-rust-600 text-white py-3 rounded-xl font-bold text-sm shadow-md">
+      <i data-lucide="phone" class="w-4 h-4"></i>Call Now
+    </a>
+    <a href="https://www.google.com/maps/search/?api=1&query=1968+Leghorn+St+Mountain+View+CA" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 border-2 border-navy-950 text-navy-950 py-3 rounded-xl font-bold text-sm">
+      <i data-lucide="map-pin" class="w-4 h-4"></i>Directions
+    </a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
