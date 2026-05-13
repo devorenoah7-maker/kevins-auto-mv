@@ -65,7 +65,10 @@
             ivory: { 50:'#fdfcfa', 100:'#f9f6f0', 200:'#f1ebdf' }
           },
           fontFamily: {
-            heading: ['Montserrat', 'system-ui', 'sans-serif'],
+            // 'signage' matches Kevin's door logo — Anton, the closest Google Font to the
+            // bold condensed italic-caps on the storefront. Use for hero/manifesto display.
+            signage: ['Anton', 'Impact', 'system-ui', 'sans-serif'],
+            heading: ['Anton', 'Montserrat', 'system-ui', 'sans-serif'],
             body: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
           }
@@ -76,7 +79,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800;900&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -109,14 +112,9 @@
        :class="scrolled ? 'bg-white/90 backdrop-blur-md shadow-sm border-b border-steel-100' : 'bg-white border-b border-steel-100'">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        <a href="#" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 bg-gradient-to-br from-rust-600 to-rust-700 rounded-xl flex items-center justify-center shadow-md shadow-rust-600/20 group-hover:shadow-rust-600/40 transition-shadow">
-            <i data-lucide="wrench" class="w-5 h-5 text-white"></i>
-          </div>
-          <div>
-            <span class="font-heading font-black text-lg text-navy-950 block leading-none tracking-tight">KEVIN'S</span>
-            <span class="font-mono text-[10px] font-medium tracking-[0.22em] text-steel-500 uppercase">Auto Repair · Est. 1997</span>
-          </div>
+        <a href="#" class="flex items-center gap-3 group" aria-label="Kevin's Auto Repair">
+          <img src="kevins-logo.png" alt="Kevin's Auto Repair" class="h-10 w-auto" />
+          <span class="font-mono text-[10px] font-medium tracking-[0.22em] text-steel-500 uppercase hidden sm:inline">Est. 1997 · Mountain View</span>
         </a>
 
         <div class="hidden lg:flex items-center gap-8">
