@@ -149,7 +149,14 @@
 
   <!-- HERO (Immersive crossbleed — dark full-bleed with text overlay, glass card) -->
   <section class="relative bg-navy-950 overflow-hidden">
-    <!-- atmospheric gradients -->
+    <!-- Hero background photo: real auto-shop bay, desaturated + dark overlay for legibility -->
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1632823471406-4c5c79c47b71?w=1920&q=80&auto=format&fit=crop"
+           alt="" aria-hidden="true"
+           class="w-full h-full object-cover opacity-[0.22] mix-blend-luminosity">
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/80 to-navy-950/50"></div>
+    </div>
+    <!-- atmospheric gradients (over photo) -->
     <div class="absolute inset-0">
       <div class="absolute inset-0 opacity-[0.07] pattern-grid"></div>
       <div class="absolute -top-32 -right-32 w-[600px] h-[600px] bg-rust-600/20 rounded-full blur-[120px]"></div>
@@ -336,6 +343,13 @@
 
   <!-- MANIFESTO (WILD INSPIRATION — typography-only confident statement) -->
   <section id="manifesto" class="relative bg-navy-950 text-white overflow-hidden">
+    <!-- Background photo: hands on engine, deeply faded for legibility -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1920&q=80&auto=format&fit=crop"
+           alt="" aria-hidden="true"
+           class="w-full h-full object-cover opacity-[0.15] mix-blend-luminosity">
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-950/90 via-navy-950/80 to-navy-950"></div>
+    </div>
     <div class="absolute inset-0 opacity-[0.06] pattern-grid"></div>
     <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-rust-600/10 rounded-full blur-[120px]"></div>
 
@@ -636,6 +650,32 @@
             </figcaption>
           </figure>
 
+        </div>
+      </div>
+
+      <!-- Review us on Google / Yelp CTA block — matches the "Please review us" + "People love us on Yelp" callouts on the original site -->
+      <div class="mt-16 pt-12 border-t border-steel-200" data-aos="fade-up">
+        <div class="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
+          <a href="https://search.google.com/local/writereview?placeid=ChIJjSAJRgS6j4ARdOImXZ48M8s"
+             target="_blank" rel="noopener noreferrer"
+             class="group flex items-center gap-4 p-6 bg-white border border-steel-200 hover:border-rust-600 hover:shadow-xl rounded-2xl transition-all">
+            <div class="w-12 h-12 flex-shrink-0 rounded-xl bg-gradient-to-br from-blue-500 via-red-500 to-amber-400 flex items-center justify-center text-white font-heading text-2xl shadow-md">G</div>
+            <div class="flex-1">
+              <p class="font-heading text-lg text-navy-950 leading-tight">Please review us on Google</p>
+              <p class="text-xs text-steel-500 mt-1">Takes 30 seconds · helps the shop</p>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-steel-400 group-hover:text-rust-600 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"></i>
+          </a>
+          <a href="https://www.yelp.com/writeareview/biz/kevins-auto-repair-mountain-view"
+             target="_blank" rel="noopener noreferrer"
+             class="group flex items-center gap-4 p-6 bg-white border border-steel-200 hover:border-rust-600 hover:shadow-xl rounded-2xl transition-all">
+            <div class="w-12 h-12 flex-shrink-0 rounded-xl bg-[#d32323] flex items-center justify-center text-white font-heading text-xl shadow-md">Y</div>
+            <div class="flex-1">
+              <p class="font-heading text-lg text-navy-950 leading-tight">People love us on Yelp</p>
+              <p class="text-xs text-steel-500 mt-1">400+ five-star reviews · add yours</p>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-steel-400 group-hover:text-rust-600 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"></i>
+          </a>
         </div>
       </div>
 
