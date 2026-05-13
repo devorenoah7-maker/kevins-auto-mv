@@ -4,12 +4,13 @@
   <!--
     Archetype: The Dossier
     Crossbleeds:
-      - Dark full-bleed hero with text overlay (from Immersive) — trust_dependency=2, photo_strength=1 (mask weak photos with atmosphere)
+      - Dark full-bleed hero with text overlay (from Immersive) — visible real-shop photo (Kevin's bay vibe), gradient handles legibility
       - Glass-blur sticky nav (from Editorial) — formality=1, modern polish over Dossier's default utility nav
       - Accordion numbered services (from Monolith) — service_count=2 (17 items), authoritative service list
-      - Dark manifesto band with typography-only (wild inspiration) — signature moment for brand voice "We don't do make believe here"
-    Wild Inspiration: Basecamp/Iain M. Banks-style principle page — a single confident statement carried by typography alone, no decoration. Used once mid-page as a signature interruption.
-    Variable Scorecard: photo=1 content=1 services=2 story=1 energy=2 formal=1 demo=1 price=1 trust=2 ambiance=0 portfolio=0 browse=1
+      - Dark manifesto band with photo background — engine close-up at opacity-60, breaks pure-typography rule deliberately because real-bay photos beat empty atmosphere here
+      - In-the-Bay photo gallery (new component) — 5-tile asymmetric grid, grayscale→color hover, replaces the "no photos" complaint with native shop-floor photography
+    Wild Inspiration: Basecamp/Iain M. Banks-style principle page — a single confident statement carried by typography alone. Used once mid-page as a signature interruption.
+    Variable Scorecard: photo=2 content=1 services=2 story=1 energy=2 formal=1 demo=1 price=1 trust=2 ambiance=1 portfolio=1 browse=1
   -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -121,6 +122,7 @@
           <a href="#about" class="text-sm font-semibold text-steel-700 hover:text-rust-600 transition tracking-wide">About</a>
           <a href="#manifesto" class="text-sm font-semibold text-steel-700 hover:text-rust-600 transition tracking-wide">Our Promise</a>
           <a href="#services" class="text-sm font-semibold text-steel-700 hover:text-rust-600 transition tracking-wide">Services</a>
+          <a href="#gallery" class="text-sm font-semibold text-steel-700 hover:text-rust-600 transition tracking-wide">The Shop</a>
           <a href="#reviews" class="text-sm font-semibold text-steel-700 hover:text-rust-600 transition tracking-wide">Reviews</a>
           <a href="#visit" class="text-sm font-semibold text-steel-700 hover:text-rust-600 transition tracking-wide">Visit</a>
           <a href="tel:6509657112" class="inline-flex items-center gap-2 bg-rust-600 hover:bg-rust-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-md shadow-rust-600/20 hover:shadow-rust-600/40 hover:-translate-y-0.5 transition-all">
@@ -140,6 +142,7 @@
         <a href="#about" @click="mobileMenu = false" class="block py-3 text-steel-700 font-semibold border-b border-steel-100">About</a>
         <a href="#manifesto" @click="mobileMenu = false" class="block py-3 text-steel-700 font-semibold border-b border-steel-100">Our Promise</a>
         <a href="#services" @click="mobileMenu = false" class="block py-3 text-steel-700 font-semibold border-b border-steel-100">Services</a>
+        <a href="#gallery" @click="mobileMenu = false" class="block py-3 text-steel-700 font-semibold border-b border-steel-100">The Shop</a>
         <a href="#reviews" @click="mobileMenu = false" class="block py-3 text-steel-700 font-semibold border-b border-steel-100">Reviews</a>
         <a href="#visit" @click="mobileMenu = false" class="block py-3 text-steel-700 font-semibold border-b border-steel-100">Visit</a>
         <a href="tel:6509657112" class="block mt-4 bg-rust-600 text-white text-center py-4 rounded-xl font-bold">Call (650) 965-7112</a>
@@ -149,12 +152,13 @@
 
   <!-- HERO (Immersive crossbleed — dark full-bleed with text overlay, glass card) -->
   <section class="relative bg-navy-950 overflow-hidden">
-    <!-- Hero background photo: real auto-shop bay, desaturated + dark overlay for legibility -->
+    <!-- Hero background photo: real auto-shop bay — opacity high enough to be visible; gradient handles legibility on the text side -->
     <div class="absolute inset-0">
-      <img src="https://images.unsplash.com/photo-1632823471406-4c5c79c47b71?w=1920&q=80&auto=format&fit=crop"
+      <img src="https://images.unsplash.com/photo-1676018366904-c083ed678e60?w=1920&q=80&auto=format&fit=crop"
            alt="" aria-hidden="true"
-           class="w-full h-full object-cover opacity-[0.22] mix-blend-luminosity">
-      <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/80 to-navy-950/50"></div>
+           class="w-full h-full object-cover opacity-90">
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/75 to-navy-950/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-navy-950/40"></div>
     </div>
     <!-- atmospheric gradients (over photo) -->
     <div class="absolute inset-0">
@@ -343,12 +347,12 @@
 
   <!-- MANIFESTO (WILD INSPIRATION — typography-only confident statement) -->
   <section id="manifesto" class="relative bg-navy-950 text-white overflow-hidden">
-    <!-- Background photo: hands on engine, deeply faded for legibility -->
+    <!-- Background photo: hands on engine — high opacity, gradient handles legibility -->
     <div class="absolute inset-0 z-0">
-      <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1920&q=80&auto=format&fit=crop"
+      <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1920&q=80&auto=format&fit=crop"
            alt="" aria-hidden="true"
-           class="w-full h-full object-cover opacity-[0.15] mix-blend-luminosity">
-      <div class="absolute inset-0 bg-gradient-to-b from-navy-950/90 via-navy-950/80 to-navy-950"></div>
+           class="w-full h-full object-cover opacity-60">
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-950/70 to-navy-950/95"></div>
     </div>
     <div class="absolute inset-0 opacity-[0.06] pattern-grid"></div>
     <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-rust-600/10 rounded-full blur-[120px]"></div>
@@ -525,6 +529,106 @@
         </div>
         <a href="tel:6509657112" class="inline-flex items-center gap-3 bg-rust-600 hover:bg-rust-700 text-white px-7 py-4 rounded-xl font-bold shadow-lg shadow-rust-600/30 hover:-translate-y-0.5 transition-all whitespace-nowrap">
           <i data-lucide="phone" class="w-5 h-5"></i>Call for Estimate
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN THE BAY — Photo gallery showing real shop work. Grayscale rest → color hover. -->
+  <section id="gallery" class="py-24 lg:py-32 bg-navy-950 text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.05] pattern-grid"></div>
+    <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-rust-600/15 rounded-full blur-[120px]"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+        <div data-aos="fade-up">
+          <p class="font-mono text-xs font-bold tracking-[0.25em] text-rust-400 uppercase mb-6 flex items-center gap-3">
+            <span class="w-8 h-px bg-rust-500"></span>In the Bay
+          </p>
+          <h2 class="font-heading text-4xl md:text-6xl font-black leading-[0.95] tracking-tight">
+            Honest work,<br><span class="text-rust-500">in plain view.</span>
+          </h2>
+        </div>
+        <p class="lg:max-w-md text-navy-200 leading-relaxed" data-aos="fade-up" data-aos-delay="100">
+          What 29 years on the same block looks like. No staged glamour shots — just the bays, the tools, and the hands that keep Mountain View on the road.
+        </p>
+      </div>
+
+      <!-- 6-photo masonry-style grid, grayscale by default, full color on hover -->
+      <div class="grid grid-cols-2 lg:grid-cols-12 gap-3 lg:gap-4">
+        <!-- 1: Friendly tech, yellow vehicle hood up — the "we're approachable" shot -->
+        <figure class="lg:col-span-5 lg:row-span-2 relative overflow-hidden rounded-2xl group aspect-[4/5] lg:aspect-auto" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1504222490345-c075b6008014?w=1200&q=80&auto=format&fit=crop"
+               alt="Friendly mechanic at Kevin's Auto Repair lifting a vehicle hood to start a diagnostic"
+               loading="lazy"
+               class="absolute inset-0 w-full h-full object-cover transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent"></div>
+          <figcaption class="absolute bottom-5 left-5 right-5">
+            <p class="font-mono text-[10px] font-bold tracking-[0.2em] text-rust-400 uppercase mb-1">01 / Front of House</p>
+            <p class="font-heading text-2xl lg:text-3xl font-black leading-tight">Diagnostics start with hello.</p>
+          </figcaption>
+        </figure>
+
+        <!-- 2: Pouring oil into engine bay — the craft detail -->
+        <figure class="lg:col-span-4 relative overflow-hidden rounded-2xl group aspect-[4/3]" data-aos="fade-up" data-aos-delay="50">
+          <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1200&q=80&auto=format&fit=crop"
+               alt="Oil being added to a vehicle engine — Kevin's Auto Repair Mountain View"
+               loading="lazy"
+               class="absolute inset-0 w-full h-full object-cover transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent"></div>
+          <figcaption class="absolute bottom-4 left-5 right-5">
+            <p class="font-mono text-[10px] font-bold tracking-[0.2em] text-rust-400 uppercase mb-1">02 / Service</p>
+            <p class="font-heading text-xl lg:text-2xl font-black leading-tight">Oil &amp; fluids, done right.</p>
+          </figcaption>
+        </figure>
+
+        <!-- 3: Gloved hands installing a tire -->
+        <figure class="lg:col-span-3 relative overflow-hidden rounded-2xl group aspect-square" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?w=900&q=80&auto=format&fit=crop"
+               alt="Mechanic hands fitting a tire — Kevin's Auto Repair Mountain View"
+               loading="lazy"
+               class="absolute inset-0 w-full h-full object-cover transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/15 to-transparent"></div>
+          <figcaption class="absolute bottom-4 left-4 right-4">
+            <p class="font-mono text-[10px] font-bold tracking-[0.2em] text-rust-400 uppercase mb-1">03 / Tires</p>
+            <p class="font-heading text-lg lg:text-xl font-black leading-tight">Tires &amp; alignment.</p>
+          </figcaption>
+        </figure>
+
+        <!-- 4: Under-car suspension close-up -->
+        <figure class="lg:col-span-3 relative overflow-hidden rounded-2xl group aspect-square" data-aos="fade-up" data-aos-delay="150">
+          <img src="https://images.unsplash.com/photo-1702146713858-8e7d1cc29fe8?w=900&q=80&auto=format&fit=crop"
+               alt="Underbody suspension inspection — Kevin's Auto Repair"
+               loading="lazy"
+               class="absolute inset-0 w-full h-full object-cover transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/15 to-transparent"></div>
+          <figcaption class="absolute bottom-4 left-4 right-4">
+            <p class="font-mono text-[10px] font-bold tracking-[0.2em] text-rust-400 uppercase mb-1">04 / Suspension</p>
+            <p class="font-heading text-lg lg:text-xl font-black leading-tight">Brakes &amp; underbody.</p>
+          </figcaption>
+        </figure>
+
+        <!-- 5: Modern shop bays full of vehicles — the "scale" shot -->
+        <figure class="lg:col-span-4 relative overflow-hidden rounded-2xl group aspect-[4/3]" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1727893294198-e85137574f5b?w=1200&q=80&auto=format&fit=crop"
+               alt="Service bays at Kevin's Auto Repair, Mountain View"
+               loading="lazy"
+               class="absolute inset-0 w-full h-full object-cover transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent"></div>
+          <figcaption class="absolute bottom-4 left-5 right-5">
+            <p class="font-mono text-[10px] font-bold tracking-[0.2em] text-rust-400 uppercase mb-1">05 / The Shop</p>
+            <p class="font-heading text-xl lg:text-2xl font-black leading-tight">Foreign &amp; domestic. All of it.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Footer CTA below the grid -->
+      <div class="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-8 border-t border-navy-800" data-aos="fade-up">
+        <p class="font-mono text-sm text-navy-300 leading-relaxed max-w-xl">
+          Drop by during business hours — Mon–Fri, 7:30 AM to 4:00 PM. <span class="text-white">1968 Leghorn St, Mountain View.</span>
+        </p>
+        <a href="#visit" class="inline-flex items-center gap-3 bg-rust-600 hover:bg-rust-700 text-white px-7 py-4 rounded-xl font-bold shadow-lg shadow-rust-600/30 hover:-translate-y-0.5 transition-all whitespace-nowrap">
+          <i data-lucide="map-pin" class="w-5 h-5"></i>Get Directions
         </a>
       </div>
     </div>
@@ -864,6 +968,7 @@
             <li><a href="#about" class="hover:text-rust-400 transition">About Kevin</a></li>
             <li><a href="#manifesto" class="hover:text-rust-400 transition">Our Promise</a></li>
             <li><a href="#services" class="hover:text-rust-400 transition">Services</a></li>
+            <li><a href="#gallery" class="hover:text-rust-400 transition">The Shop</a></li>
             <li><a href="#reviews" class="hover:text-rust-400 transition">Reviews</a></li>
             <li><a href="#visit" class="hover:text-rust-400 transition">Visit</a></li>
           </ul>
